@@ -3,10 +3,10 @@
     "baseline": "tsx tools/baseline.ts"
   },
   "dependencies": {
-    "@mdn/browser-compat-data": "^8.1.5",
+    "@mdn/browser-compat-data": "^8.1.11",
     "@types/node": "^22.7.5",
     "tsx": "^4.19.1",
     "typescript": "^5.9.3",
-    "web-features-plus-webview": "github:niklasmerz/web-features-plus-webview"
+    "web-features": "^3.48.0"
   }
 }

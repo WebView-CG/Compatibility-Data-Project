@@ -1,0 +1,29 @@
+version: 2
+updates:
+  # Compatibility data: BCD and web-features drive the site's content.
+  # Minor/patch updates are grouped into one weekly PR. Major updates get
+  # their own PR per package, so breaking changes can be reviewed separately.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+    groups:
+      compat-data:
+        patterns:
+          - "@mdn/browser-compat-data"
+          - "web-features"
+        update-types:
+          - "minor"
+          - "patch"
+      tooling:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "@mdn/browser-compat-data"
+          - "web-features"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

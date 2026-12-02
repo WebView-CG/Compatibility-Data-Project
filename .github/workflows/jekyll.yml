@@ -14,13 +14,6 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-  # After updating the bcd version
-  workflow_run:
-    workflows:
-      - Update the bcd version
-    types:
-      - completed
-
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -54,7 +47,7 @@ jobs:
       # we use a plugin that calls into node for a utility
       # method
       - name: Install node deps
-        run: npm install
+        run: npm ci
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"

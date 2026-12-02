@@ -50,5 +50,5 @@ plugins:
 sass:
   style: compact
 
-exclude: [vendor, "tools/update_bcd_version.py", "Gemfile", "Gemfile.lock", "CONTRIBUTING.md", "LICENSE", "README.md", "bcd_version", ".github"]
+exclude: [vendor, "tools", "node_modules", "package.json", "package-lock.json", "tsconfig.json", "Gemfile", "Gemfile.lock", "CONTRIBUTING.md", "LICENSE", "README.md", ".github"]
 include: ["_js"]
