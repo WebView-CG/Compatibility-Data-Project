@@ -1,4 +1,4 @@
-import { features, type FeatureDataPlusWebview } from "web-features-plus-webview";
+import { features, type FeatureDataPlusWebview } from "./webview-support.ts";
 import { stdout } from "process";
 
 type WebViewStatus = boolean | "high" | "low" | "unknown";
@@ -7,6 +7,8 @@ const baseline = [];
 const failed = [];
 
 for (const key in features) {
+	// Skip "moved" and "split" redirect entries, they have no data of their own
+	if (features[key].kind !== "feature") continue;
 	let feature: FeatureDataPlusWebview = features[key];
 
 	let webviewBaseline: WebViewStatus = "unknown";

@@ -18,9 +18,9 @@ Setup:
 
 ## Updates
 
-**BCD** gets updated automatically but an issue is created on major updates. Someone needs to check for breaking changes and update manually in the ``bcd_version` file.
+**BCD** (`@mdn/browser-compat-data`) and **web-features** are npm dependencies, pinned in `package-lock.json`. Dependabot opens a weekly grouped PR for minor/patch updates and a separate PR for each major update. Check major updates for breaking changes before merging. Merging to `main` redeploys the site.
 
-**web-features** are maintained manually in our own package for now.
+The WebView support for web-features ("WebView Baseline") is computed in `tools/webview-support.ts` (formerly the [web-features-plus-webview](https://github.com/WebView-CG/web-features-plus-webview) package). Manual overrides live in `tools/webview-overrides.json`. Run `npm run baseline` to print the generated data.
 
 Run the project:
 - `bundle exec jekyll serve --baseurl=""`

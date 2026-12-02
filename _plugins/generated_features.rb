@@ -240,10 +240,15 @@ module Generated
 	  end
 
 	  def generate_bcd(site)
-		version = File.read("bcd_version").strip
-        bcd = HTTParty.get("http://unpkg.com/@mdn/browser-compat-data@#{version}/data.json").body
-        parsed_bcd = JSON.parse(bcd)
+		# BCD comes from the npm package (package-lock.json pins the version),
+		# so the BCD pages and the web-features baseline use the same data.
+		bcd_path = File.join(site.source, "node_modules", "@mdn", "browser-compat-data", "data.json")
+		unless File.exist?(bcd_path)
+			raise "BCD data not found at #{bcd_path}. Run `npm install` first."
+		end
+		parsed_bcd = JSON.parse(File.read(bcd_path))
 
+		version = parsed_bcd['__meta']['version']
 		timestamp = parsed_bcd['__meta']['timestamp']
 		site.data['bcd_version'] = version
 
@@ -292,7 +297,7 @@ module Generated
 				:collection => site.collections['generated_features'],
 			})
 
-			data_source = "WebViews are not part of [Baseline](https://web-platform-dx.github.io/baseline/) [![Baseline logo](/assets/images/baseline.svg)](https://github.com/NiklasMerz/web-features-plus-webview) We do web-features computation using [web-features-plus-webview](https://github.com/NiklasMerz/web-features-plus-webview)"
+			data_source = "WebViews are not part of [Baseline](https://web-platform-dx.github.io/baseline/) [![Baseline logo](/assets/images/baseline.svg)](https://web-platform-dx.github.io/baseline/) We compute WebView support for web-features by comparing BCD data of each WebView with its corresponding browser ([source](https://github.com/WebView-CG/Compatibility-Data-Project/blob/main/tools/webview-support.ts))"
 
 			doc.data['title'] = "web-feature: " + feature['title']
 			doc.data['description'] = feature['description']
