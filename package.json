@@ -4,9 +4,9 @@
   },
   "dependencies": {
     "@mdn/browser-compat-data": "^8.1.11",
-    "@types/node": "^22.7.5",
-    "tsx": "^4.19.1",
-    "typescript": "^5.9.3",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
     "web-features": "^3.48.0"
   }
 }
