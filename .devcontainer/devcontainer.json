@@ -8,16 +8,21 @@
 		"ghcr.io/devcontainers/features/github-cli:1": {},
 		"ghcr.io/devcontainers-extra/features/act:1": {},
 		"ghcr.io/devcontainers/features/node:1": {}
-	}
+	},
+
+	// The image's GEM_HOME (/usr/local/bundle) is root-owned, so install gems
+	// into a directory the vscode user can write to.
+	"containerEnv": {
+		"BUNDLE_PATH": "/home/vscode/.bundle"
+	},
+
+	// Install Ruby gems (Jekyll) and npm dependencies after the container is created.
+	"postCreateCommand": "bundle install && npm ci",
+
+	"forwardPorts": [4000]
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
-
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [],
-
-	// Uncomment the next line to run commands after the container is created.
-	// "postCreateCommand": "jekyll --version"
 
 	// Configure tool-specific properties.
 	// "customizations": {},
