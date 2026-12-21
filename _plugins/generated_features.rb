@@ -18,6 +18,26 @@ module Generated
 		end
 	  end
 
+	  # MDN article, specification(s) and the BCD source file for a BCD key.
+	  # Not every key has an MDN article yet (e.g. html.elements.camera), so the
+	  # spec and BCD source links make sure there is always a reference.
+	  def getReferenceUrls(feature)
+		compat = feature['__compat']
+		links = {}
+		links['MDN reference'] = compat['mdn_url'] if compat.key?('mdn_url')
+
+		spec_urls = compat['spec_url'].kind_of?(Array) ? compat['spec_url'] : [compat['spec_url']].compact
+		spec_urls.each_with_index do |url, i|
+			label = spec_urls.length > 1 ? "Specification (#{i + 1})" : 'Specification'
+			links[label] = url
+		end
+
+		if compat.key?('source_file')
+			links['BCD data'] = "https://github.com/mdn/browser-compat-data/blob/main/#{compat['source_file']}"
+		end
+		links
+	  end
+
 	  def getImplUrls(feature)
 		platforms = ['webview_ios', 'webview_android', 'chrome_android', 'safari_ios']
 		urls = []
@@ -198,9 +218,7 @@ module Generated
 			doc.data['keywords'] = 'todo'
 			doc.data['last_test_date'] = timestamp
 			doc.data['notes'] = data_source
-			links = feature["__compat"].key?("mdn_url") ? {
-				"MDN reference" => feature["__compat"]["mdn_url"]
-			} : {}
+			links = getReferenceUrls(feature)
 			impl_urls = getImplUrls(feature)
 			doc.data['links'] = links.merge(impl_urls)
 			doc.data['has_impl_urls'] = !impl_urls.empty?
