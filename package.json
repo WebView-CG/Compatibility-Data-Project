@@ -6,7 +6,7 @@
     "@mdn/browser-compat-data": "^8.1.14",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "web-features": "^3.51.0"
   }
 }
